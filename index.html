@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;font-family:system-ui,Segoe UI,sans-serif;color:#fff}
+  canvas{display:block}
+  #gs-hud{position:fixed;top:14px;left:16px;font-weight:700;font-size:18px;text-shadow:0 2px 6px #000a;pointer-events:none}
+  .gs-line{margin-bottom:4px}
+  #gs-bars{position:fixed;top:14px;right:16px;width:220px;pointer-events:none}
+  .gs-bar{position:relative;height:18px;background:#0008;border-radius:9px;margin-bottom:6px;overflow:hidden;border:1px solid #fff3}
+  .gs-bar i{position:absolute;inset:0 auto 0 0;transition:width .2s}
+  .gs-bar span{position:relative;z-index:1;font-size:12px;padding-left:8px;line-height:18px;font-weight:700}
+  #gs-big{position:fixed;inset:30% 0 auto;text-align:center;font-size:52px;font-weight:900;text-shadow:0 4px 18px #000;opacity:0;transition:opacity .4s;pointer-events:none}
+  .gs-panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#0b1020cc,#000e);text-align:center;padding:24px}
+  .gs-panel h1{font-size:46px;margin:0 0 10px;letter-spacing:.5px}
+  .gs-panel p{max-width:640px;line-height:1.6;opacity:.9;margin:6px 0}
+  .gs-panel button{margin-top:18px;font-size:20px;padding:12px 30px;border-radius:12px;border:0;background:#ffb703;color:#111;font-weight:800;cursor:pointer}
+  #gs-over,#gs-pause{display:none}
+  .gs-pop{position:fixed;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 6px #000;pointer-events:none;z-index:5}
+  #gs-err{display:none;position:fixed;bottom:10px;left:10px;right:10px;background:#b00020e6;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:9}
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="gs-hud"></div>
+<div id="gs-bars"></div>
+<div id="gs-big"></div>
+<div id="gs-start" class="gs-panel"><h1 id="gs-title">Game</h1><p id="gs-intro"></p><button>Mulai</button></div>
+<div id="gs-pause" class="gs-panel"><h1>Jeda</h1><p>Tekan Esc / Menu untuk lanjut</p></div>
+<div id="gs-over" class="gs-panel"><h1></h1><p></p></div>
+<script type="module">
+  import { run } from "./engine.js";
+  import game from "./game.js";
+  run(game);
+</script>
+</body>
+</html>
