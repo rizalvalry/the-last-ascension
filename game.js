@@ -1,46 +1,90 @@
+// Generated from the local AI's design (design.json).
 export default {
-  title: "THE LAST ASCENSION: FUJI FINAL BATTLE",
-  intro: "Akira harus mencapai puncak untuk menyelamatkan Yuna, menghadapi pasukan Raja Ryujin.",
-  winText: "Raja Ryujin telah dikalahkan. Pintu terbuka!",
-  loseText: "HP Akira habis. Game Over.",
-  setup(g) {
-    g.sky("#1a2b3c", "#0f0f15");
-    g.fog("#1a2b3c", 10, 80);
-    g.ground({size: 60, color: "#2e2e2e", texture:"ground_stone.svg", repeat:true});
-    g.lights({sun: true, sunIntensity: 0.8, ambient: 0.3, ambientIntensity: 0.5, sunDir:[-1, -1, -1]});
-
-    g.createPlayer({x: 0, z: 0, mode: "third", speed: 8, hp: 150, model: "player_akira.glb", height: 2.0});
-
-    // Items
-    for(let i=0; i<3; i++) g.box({x: -15 + (i*14), z: -15 + (i*14), w: 0.8, h: 0.8, color: "#ff4d4d", tag: "item_potion", hp: 0});
-    for(let i=0; i<2; i++) g.sphere({x: -10 + (i*15), z: 15 + (i*15), r: 0.5, color: "#4dff88", tag: "item_energy", hp: 0});
-
-    // Enemies
-    for(let i=0; i<5; i++) g.enemy({x: -20 + (i*6), z: -20 + (i*6), tag: "minion", hp: 30, model: "enemy_wolf.glb", color: "#8a6d4c", speed: 3.5});
-    for(let i=0; i<8; i++) g.enemy({x: -15 + (i*5), z: 20 + (i*5), tag: "minion", hp: 60, model: "enemy_samurai.glb", color: "#3a3a3a", speed: 4.0});
-    
-    // Boss (Fixed: using g.enemy with proper params)
-    g.enemy({x: 0, z: 22, tag: "boss", hp: 500, model: "enemy_samurai.glb", height: 3.5, boss: "Raja Ryujin", damage: 18});
-
-    // HUD
-    g.hud("health", "HP: 150");
-    g.hud("objective", "Kalahkan semua musuh!");
-    
-    // Touch for items
-    g.onTouch("player", "item_potion", (a,b) => { if(a.hp>0 && b.hp<=0) g.heal(a, 40); b.remove(); g.sound("heal"); });
-    g.onTouch("player", "item_energy", (a,b) => { if(a.hp>0 && b.hp<=0) g.cooldown("dragon", 10); b.remove(); g.sound("power"); });
-  },
-  start(g) {
-    g.music("music_ambient-mountain.wav");
-  },
-  update(g, dt) {
-    const player = g.player;
-    if (!player.alive) return;
-
-    // Display Player HP in Update (as requested)
-    g.hud("health", "HP: " + Math.ceil(player.hp));
-
-    // Boss health bar is handled automatically by engine if boss tag exists, 
-    // but we can add a specific hud line if needed. The prompt asked to remove manual win/lose checks.
-  }
+  "title": "THE LAST ASCENSION",
+  "intro": "Renji mendaki Gunung Tenraku demi menyembuhkan adiknya Aika yang dikutukan. Bersama Yuna, mereka harus melewati enam tahap berbahaya menuju puncak untuk menemukan bunga suci Hoshihana.",
+  "winText": "Kamu berhasil mengambil Hoshihana! Kutukan terangkat dan harapan kembali ke Akatsuhara.",
+  "loseText": "Nyawa habis. Perjalanan terhenti di sini... Coba lagi dari stage yang sama?",
+  "stageCount": 6,
+  "characters": [
+    {
+      "id": "RENJI",
+      "name": "Renji",
+      "portrait": "char_renji.jpg",
+      "role": "Pedang Cepat",
+      "desc": "Ahli pedang yang membaca gerakan musuh untuk serangan presisi.",
+      "look": "samurai",
+      "weapon": "katana",
+      "hairStyle": "spiky",
+      "hp": 140,
+      "attack": 28,
+      "speed": 7.5,
+      "special": "dash",
+      "specialName": "Garis Maut",
+      "aura": "#FF6B6B"
+    },
+    {
+      "id": "YUNA",
+      "name": "Yuna",
+      "portrait": "char_yuna.jpg",
+      "role": "Sihir Elemen",
+      "desc": "Ahli sihir kuno yang dapat memanipulasi elemen api dan angin.",
+      "look": "mage",
+      "weapon": "staff",
+      "hairStyle": "long",
+      "hp": 100,
+      "attack": 24,
+      "speed": 6.0,
+      "special": "area",
+      "specialName": "Bola Api Purba",
+      "aura": "#4ECDC4"
+    },
+    {
+      "id": "AIKA",
+      "name": "Aika",
+      "portrait": "char_aika.jpg",
+      "role": "Roh Kutukan",
+      "desc": "Gadis lembut yang mengubah kutuannya menjadi kekuatan roh purba.",
+      "look": "ninja",
+      "weapon": "dagger",
+      "hairStyle": "tail",
+      "hp": 160,
+      "attack": 20,
+      "speed": 5.0,
+      "special": "heal",
+      "specialName": "Jiwaku",
+      "aura": "#FFE66D"
+    }
+  ],
+  "stageInfo": [
+    {
+      "name": "Desa Akatsuhara",
+      "summary": "Desa damai tempat Renji berasal, menyimpan jejak kutukan pertama.",
+      "art": "art_desa-akatsuhara.jpg"
+    },
+    {
+      "name": "Hutan Kurotsuki",
+      "summary": "Hutan gelap penuh makhluk buas dan ilusi yang menguji mental.",
+      "art": "art_hutan-kurotsuki.jpg"
+    },
+    {
+      "name": "Benteng Kurogane",
+      "summary": "Benteng tua prajurit terkutuk dengan pertahanan yang sangat keras.",
+      "art": "art_benteng-kurogane.jpg"
+    },
+    {
+      "name": "Kuil Terlupakan",
+      "summary": "Situs suci yang ditinggalkan dengan pengkhianatan dan bahaya magis.",
+      "art": "art_kuil-terlupakan.jpg"
+    },
+    {
+      "name": "Pegunungan Tenraku",
+      "summary": "Badai abadi dan jalur beku yang menghantui penjaga gunung.",
+      "art": "art_pegunungan-tenraku.jpg"
+    },
+    {
+      "name": "Puncak Surga Terlarang",
+      "summary": "Tempat Hoshihana tumbuh, diawal oleh penjaga terakhir dan kebenaran kutukan.",
+      "art": "art_puncak-surga-terlarang.jpg"
+    }
+  ]
 };
